@@ -143,4 +143,4 @@ Seluruh halaman admin berada di awalan `/admin` dan dilindungi middleware `auth`
 
 ## 4. Butuh bantuan teknis?
 
-Untuk cara menjalankan proyek secara lokal atau deploy, lihat [README.md](../README.md) dan [DEPLOY.md](DEPLOY.md).
+Untuk cara menjalankan proyek secara lokal atau deploy, lihat [README.md](../README.md) dan [DEPLOY.md](../DEPLOY.md).

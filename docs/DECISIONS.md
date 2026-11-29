@@ -139,6 +139,15 @@ Semua ADR di bawah memakai tanggal 2026-10-25 kecuali dibuat kemudian.
 - **Konsekuensi:** Tidak ada perubahan stack atau dependensi; diagram Mermaid dan badge memakai fitur GitHub/shields.io bawaan. README lebih panjang tetapi tiap bagian memetakan bukti ke fitur. Setelah gerbang lulus, PR #17 di-merge dan *default branch* diganti ke `main` agar showcase menjadi tampilan permanen; About diisi deskripsi + tautan website.
 - **Alternatif yang dipertimbangkan:** (1) Menyalin mentah README teman — ditolak karena stack dan fiturnya berbeda; (2) hanya menambah screenshot tanpa struktur — ditolak karena tidak menjelaskan cara kerja; (3) GIF demo — ditolak karena ukuran dan alat rekam.
 
+### ADR-016: Penyelarasan perintah tes dan penandaan versi dokumentasi
+
+- **Status:** Accepted
+- **Tanggal:** 2026-11-29
+- **Konteks:** Audit menemukan bahwa `php artisan test` tidak terdaftar pada Laravel 13.38.0 yang terpasang (`Command "test" is not defined`), tetapi perintah itu dipakai di `ci.yml`, `composer.json`, `SPEC.json`, `AGENTS.md`, dan beberapa dokumen. README sudah memakai `vendor/bin/phpunit`. Selain itu, repository belum memiliki tag Git, sehingga nomor versi di CHANGELOG tidak bisa diklaim sebagai tag nyata.
+- **Keputusan:** (1) Seluruh gerbang tes diselaraskan ke `vendor/bin/phpunit` pada konfigurasi dan dokumentasi, tanpa melemahkan kriteria lulus. (2) `v1.0.0`, `v1.1.0`, dan `v1.1.1` dipakai sebagai penanda dokumentasi yang dipetakan ke rentang commit nyata, dengan catatan eksplisit bahwa belum ada tag; pembuatan tag menunggu persetujuan terpisah. (3) Prefix branch `feat/*` yang sudah dipakai didokumentasikan sebagai standar aktual, dengan `feature/*` sebagai alternatif untuk task baru. (4) Badge jumlah tes statis dihapus; hasil pengujian dicantumkan hanya setelah dijalankan ulang.
+- **Konsekuensi:** CI sekarang menjalankan perintah yang benar-benar tersedia. Tidak ada riwayat commit, branch, atau tag yang diubah. Kata sandi demo dibedakan antara seeder lokal dan produksi. Klaim aset Leaflet lokal dikoreksi menjadi CDN untuk cabang `main`.
+- **Alternatif yang dipertimbangkan:** (1) Mempertahankan `php artisan test` — ditolak karena perintahnya tidak ada; (2) membuat tag tanpa persetujuan — ditolak karena menambah ref Git di luar lingkup; (3) mengganti nama seluruh branch ke `feature/*` — ditolak karena merusak riwayat dan tidak diperlukan.
+
 ## Delegated Choices
 
 Semua pilihan dibuat langsung oleh mahasiswa.
