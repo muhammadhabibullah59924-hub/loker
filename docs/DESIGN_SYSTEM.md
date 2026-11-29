@@ -25,7 +25,21 @@
 | `--color-danger` | `#B91C1C` | pesan galat validasi |
 | `--color-focus` | `#0D9488` | cincin fokus keyboard 2 px |
 
-Warna primer berasal dari `spec.design.primary_color` (`#0D9488`) dan seluruh turunan dipakai di light mode; `dark_mode` berarti false sehingga tidak ada token gelap. Rasio kontras teks `--color-text` di atas `--color-surface` ditujukan minimal 4,5:1 dan batas kartu minimal 3:1 sesuai WCAG 2.2 AA — **rasio persisnya belum dihitung**, perlu diperiksa dengan penghitung kontras sebelum diserahkan.
+Warna primer berasal dari `spec.design.primary_color` (`#0D9488`) dan seluruh turunan dipakai di light mode; `dark_mode` berarti false sehingga tidak ada token gelap. Rasio kontras diukur pada 2026-11-29 memakai rumus WCAG 2.x `(L_terang + 0,05) / (L_gelap + 0,05)`:
+
+| Pasangan warna | Rasio | Ambang | Hasil |
+|---|---|---|---|
+| Teks isi `#0F172A` / permukaan `#FFFFFF` | 17,85:1 | 4,5:1 | Lulus |
+| Teks sekunder `#475569` / permukaan `#FFFFFF` | 7,58:1 | 4,5:1 | Lulus |
+| Teks isi `#0F172A` / latar `#F8FAFC` | 17,06:1 | 4,5:1 | Lulus |
+| Putih `#FFFFFF` / primer `#0D9488` | 3,74:1 | 4,5:1 teks biasa; 3:1 teks besar/UI | Gagal untuk teks biasa, lulus untuk teks besar/komponen |
+| Primer `#0D9488` / putih `#FFFFFF` | 3,74:1 | 3:1 UI | Lulus |
+| Border `#CBD5E1` / permukaan `#FFFFFF` | 1,48:1 | 3:1 elemen UI | Gagal |
+| Success `#15803D` / permukaan | 5,02:1 | 4,5:1 | Lulus |
+| Warning `#B45309` / permukaan | 5,02:1 | 4,5:1 | Lulus |
+| Danger `#B91C1C` / permukaan | 6,47:1 | 4,5:1 | Lulus |
+
+Dua pasangan belum memenuhi ambang. Perbaikan **belum diterapkan**: mengubah `--color-primary` berarti mengubah nilai yang berasal dari `SPEC.json`, sedangkan mengubah `--color-border` memengaruhi seluruh kartu dan input. Keduanya memerlukan keputusan/ADR baru dan diverifikasi ulang setelah perubahan, seperti tercantum di [ROADMAP.md](ROADMAP.md).
 
 ## Typography
 
