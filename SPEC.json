@@ -153,7 +153,7 @@
       "dev": "php artisan serve",
       "lint": "vendor/bin/pint --test",
       "typecheck": "",
-      "test": "php artisan test",
+      "test": "vendor/bin/phpunit",
       "build": "composer install --no-dev --optimize-autoloader",
       "ci_setup": "cp .env.example .env && php artisan key:generate"
     },

@@ -8,8 +8,8 @@ LokerDekat memakai piramida pengujian yang condong ke unit test: logika murni se
 
 | Jenis | Alat | Lokasi berkas | Kapan dijalankan |
 |---|---|---|---|
-| Unit | PHPUnit | `tests/Unit/` | Setiap perubahan kode; `php artisan test` atau `php artisan test --filter=DistanceServiceTest` |
-| Fitur/HTTP | PHPUnit | `tests/Feature/` | Setiap perubahan rute atau controller; `php artisan test --filter=JobControllerTest` |
+| Unit | PHPUnit | `tests/Unit/` | Setiap perubahan kode; `vendor/bin/phpunit` atau `vendor/bin/phpunit --filter=DistanceServiceTest` |
+| Fitur/HTTP | PHPUnit | `tests/Feature/` | Setiap perubahan rute atau controller; `vendor/bin/phpunit --filter=JobControllerTest` |
 | E2E | Playwright | `tests/e2e/` | Sebelum menyatakan task selesai; `npx playwright test` |
 | Lint | Laravel Pint | seluruh berkas PHP | Sebelum commit; `vendor/bin/pint --test` |
 
@@ -34,13 +34,13 @@ Perintah utama (dari `stack.commands`, identik dengan AGENTS.md, EVALS.md, dan C
 |---|---|
 | Instal | `composer install` |
 | Lint | `vendor/bin/pint --test` |
-| Semua tes | `php artisan test` |
+| Semua tes | `vendor/bin/phpunit` |
 | Build | `composer install --no-dev --optimize-autoloader` |
 
 Perintah tambahan yang lazim:
 
-- Menjalankan satu berkas tes: `php artisan test --filter=DistanceServiceTest`
-- Mode tonton: `php artisan test --watch` bila tersedia pada versi yang terpasang
+- Menjalankan satu berkas tes: `vendor/bin/phpunit --filter=DistanceServiceTest`
+- Mode tonton: tidak dipakai; jalankan ulang `vendor/bin/phpunit` setelah perubahan
 - Perintah dev: `php artisan serve` (tersedia setelah T-001)
 - Pemeriksaan tipe: tidak dipakai (`stack.commands.typecheck` kosong)
 - Persiapan lingkungan sekali saat setup lokal dan di CI: `cp .env.example .env && php artisan key:generate`
@@ -75,7 +75,7 @@ Data uji dibuat dari seeder berupa loker dummy di sekitar Probolinggo dan akun `
 ## Definition of Done
 
 1. Kriteria acceptance fitur terkait di `docs/PRD.md` terpenuhi dan dapat didemonstrasikan.
-2. Tes baru ditulis untuk perubahan tersebut dan seluruhnya lulus dengan `php artisan test`.
+2. Tes baru ditulis untuk perubahan tersebut dan seluruhnya lulus dengan `vendor/bin/phpunit`.
 3. Lint bersih (`vendor/bin/pint --test` tanpa galat) dan tidak ada sisa debug.
 4. Build berhasil dijalankan (`composer install --no-dev --optimize-autoloader`).
 5. Tidak ada rahasia di diff; `.env` tidak ikut ter-commit.

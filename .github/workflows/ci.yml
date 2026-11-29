@@ -27,6 +27,6 @@ jobs:
       - name: Lint
         run: vendor/bin/pint --test
       - name: Tes
-        run: php artisan test
+        run: vendor/bin/phpunit
       - name: Build
         run: composer install --no-dev --optimize-autoloader
