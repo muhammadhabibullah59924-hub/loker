@@ -67,7 +67,7 @@ Bila cache produksi aktif (`config:cache`, `route:cache`, `view:cache`), jalanka
 | Aset | Sumber pada cabang `main` | Catatan |
 |---|---|---|
 | Bootstrap 5.3.8 | CDN jsDelivr, tautan di `resources/views/layouts/app.blade.php` | Tidak ada dependensi build untuk menjalankan aplikasi |
-| Leaflet 1.9.4 | CDN jsDelivr, tautan di `resources/views/lowongan.blade.php` dan admin form | Aset self-host tersedia di cabang `fix/T-056-peta-hp` dan sudah dipasang di hosting (lihat `PROGRESS.md`) |
+| Leaflet 1.9.4 | Aset self-host di `public/vendor/leaflet/`, dimuat via `asset()` di halaman detail dan form admin | Sudah masuk `main` lewat PR #24 dan dipasang di hosting; ubin tetap memakai OpenStreetMap |
 | Ubin peta | OpenStreetMap | Diperlukan koneksi jaringan; alamat teks tetap tampil bila ubin gagal |
 
 ## Daftar periksa sebelum produksi

@@ -58,7 +58,7 @@ Rincian acceptance criteria dan status implementasi ada di [PRD.md](PRD.md) dan 
 | Autentikasi | Email + password, bcrypt bawaan Laravel | Tanpa verifikasi email |
 | Hosting | XAMPP lokal + InfinityFree publik | `https://lokerdekat.rf.gd/loker/` |
 | Pengujian | PHPUnit + Playwright | 12.5.40 / 1.64.1 |
-| Peta | Leaflet + OpenStreetMap | 1.9.4 (CDN di `main`; self-host di cabang T-056/hosting) |
+| Peta | Leaflet + OpenStreetMap | 1.9.4 (self-host di `public/vendor/leaflet/`) |
 | Penyimpanan file | Lokal di `public/uploads` | Logo |
 
 `stack.commands` (`SPEC.json`) menetapkan: `composer install`, `vendor/bin/pint --test`, `vendor/bin/phpunit`, `composer install --no-dev --optimize-autoloader`, `php artisan serve`, dan `cp .env.example .env && php artisan key:generate`. Tidak ada pemeriksaan tipe statis.

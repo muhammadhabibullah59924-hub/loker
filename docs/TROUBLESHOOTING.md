@@ -27,7 +27,7 @@ Gejala, penyebab yang pernah terjadi, dan langkah perbaikan. Rujukan tambahan: [
 | Gejala | Penyebab umum | Langkah perbaikan |
 |---|---|---|
 | Filter tipe/divisi tidak memengaruhi bagian "Loker Populer" | Regresi lama karena query populer terpisah | Sudah diperbaiki di T-052; pastikan kode memakai filter yang sama dan jalankan `SearchFilterTest` |
-| Peta tidak tampil di HP | Aset Leaflet CDN terblokir atau perangkat tidak mendukung | Cabang `fix/T-056-peta-hp` memakai aset self-host dan sudah dipasang di hosting; alamat teks tetap ditampilkan sebagai cadangan |
+| Peta tidak tampil di HP | Aset Leaflet atau ubin gagal dimuat | Aset self-host ada di `public/vendor/leaflet/`; halaman menampilkan pesan galat, tautan OSM, dan alamat teks sebagai cadangan |
 | Permintaan lokasi ditolak browser | Origin bukan `localhost` atau HTTPS | Akses lewat `http://localhost/loker/` atau HTTPS; bila tetap ditolak, aplikasi memakai urutan default pusat Probolinggo dan menampilkan peringatan |
 | Tata letak rusak / gaya Bootstrap tidak muncul | CDN jsDelivr tidak reachable | Periksa koneksi jaringan dan versi 5.3.8 pada `resources/views/layouts/app.blade.php` |
 | Statistik tidak tampil dengan pesan variabel undefined | Key data view tidak sama dengan variabel Blade | Pastikan key `jumlahLokerAktif`, `jumlahLokerPopuler`, dll. persis dengan nama variabel di view (LESSONS.md, 2026-11-18) |

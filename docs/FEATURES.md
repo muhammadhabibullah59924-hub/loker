@@ -8,7 +8,7 @@ Dokumen ini menjelaskan fitur **yang benar-benar terimplementasi** di repository
 |---|---|---|---|---|
 | `F1` | Masuk dan daftar akun | Registrasi nama/email/password, login, logout, pembatasan 5 percobaan login per menit, pesan galat bahasa Indonesia | `AuthController`, `RegisterRequest`, `LoginRequest`, `routes/web.php`, `resources/views/auth/` | [login.png](screenshots/login.png) |
 | `F2` | Dasbor loker terurut terdekat | Loker aktif, berkoordinat, belum kadaluarsa diurut menaik oleh `DistanceService`; nol izin lokasi jatuh ke pusat Probolinggo; 20 kartu per halaman | `DashboardController`, `DashboardRequest`, `DistanceService`, `config/loker.php`, `resources/views/dashboard.blade.php` | [dashboard.png](screenshots/dashboard.png) |
-| `F3` | Peta dan lokasi loker | Halaman detail memuat Leaflet 1.9.4 dari CDN jsDelivr + ubin OpenStreetMap dengan marker koordinat loker; alamat tetap terbaca teks bila ubin gagal | `JobDetailController`, `resources/views/lowongan.blade.php` | [detail-loker.png](screenshots/detail-loker.png) |
+| `F3` | Peta dan lokasi loker | Halaman detail memuat Leaflet 1.9.4 self-host + ubin OpenStreetMap dengan marker koordinat loker; pesan galat, tautan OSM, dan alamat teks tersedia bila peta gagal | `JobDetailController`, `resources/views/lowongan.blade.php`, `public/vendor/leaflet/` | [detail-loker.png](screenshots/detail-loker.png) |
 | `F4` | Kelola data loker (admin) | Tambah/ubah/nonaktifkan/hapus loker; pemilih titik lewat klik peta; filter panel; laporan favorit admin | `Admin\JobController`, `Admin\PanelController`, `Admin\FavoriteReportController`, `JobFormRequest`, `EnsureUserIsAdmin`, `resources/views/admin/` | [admin-panel.png](screenshots/admin-panel.png) |
 | `F5` | Pencarian dan filter loker | Kata kunci PT/divisi, filter tipe, divisi (chip geser), radius, urutan (terdekat/terbaru/butuh terbanyak); filter otomatis 600 ms setelah mengetik | `DashboardController`, `DashboardRequest`, `resources/views/dashboard.blade.php` | [dashboard-statistik.png](screenshots/dashboard-statistik.png) |
 | `F6` | Simpan loker favorit | Simpan/lepas favorit per akun; daftar bertahan setelah logout/login; laporan agregat untuk admin | `FavoriteController`, `Favorite`, `FavoriteTest`, `resources/views/favorit.blade.php` | [favorit.png](screenshots/favorit.png), [admin-favorit.png](screenshots/admin-favorit.png) |
@@ -37,7 +37,7 @@ Dokumen ini menjelaskan fitur **yang benar-benar terimplementasi** di repository
 | FAQ statis | T-045 | Tiga pertanyaan umum di halaman depan, tanpa database tambahan |
 | Paginasi | T-053 | Daftar dasbor dibagi 20 loker per halaman dengan filter terbawa |
 | Laporan favorit admin | T-049 | Peringkat loker paling difavoritkan; rincian dibatasi pada data agregat di showcase publik |
-| Akses HP & peta seluler | T-042, T-056 | Banner akses cepat dari HP; perbaikan peta seluler ada di cabang `fix/T-056-peta-hp` dan sudah dipasang ke hosting sesuai `PROGRESS.md` |
+| Akses HP & peta seluler | T-042, T-056 | Banner akses cepat dari HP; aset Leaflet self-host dan perbaikan peta seluler sudah masuk `main` lewat PR #24 dan dipasang ke hosting |
 | Deploy lokal & publik | T-054, T-055 | Verifikasi XAMPP dan penyebaran ke InfinityFree pada `https://lokerdekat.rf.gd/loker/` |
 | Showcase GitHub | T-057 | README bergaya portofolio dengan 11 screenshot, diagram Mermaid, dan panduan penggunaan |
 

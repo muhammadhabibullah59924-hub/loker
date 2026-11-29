@@ -139,10 +139,10 @@ Rincian implementasi dan daftar penyempurnaan (profil, FAQ, loker serupa, loker 
 | Database | MySQL / MariaDB | 10.1.32 lokal; 8.0/11.4 hosting | Tabel `users`, `jobs`, `favorites` |
 | UI | Bootstrap (CDN) | 5.3.8 | Layout responsif dan komponen |
 | Template | Blade | bawaan Laravel | Render halaman server-side |
-| Peta | Leaflet + OpenStreetMap | 1.9.4 (CDN di `main`) | Marker lokasi loker dan peta detail |
+| Peta | Leaflet + OpenStreetMap | 1.9.4 (aset self-host) | Marker lokasi loker dan peta detail |
 | Testing | PHPUnit + Playwright | 12.5.40 / 1.64.1 | Tes unit, fitur, dan alur E2E |
 
-> Aset Leaflet self-host tersedia di cabang `fix/T-056-peta-hp` dan sudah dipasang ke hosting publik; cabang `main` memuat peta dari CDN jsDelivr.
+> Aset Leaflet 1.9.4 self-host di `public/vendor/leaflet/` sudah masuk ke `main` lewat PR #24 dan dipasang ke hosting publik. Bootstrap tetap memakai CDN jsDelivr.
 
 ---
 
@@ -301,7 +301,7 @@ Seluruh indeks ada di [docs/README.md](docs/README.md).
 | `Command "test" is not defined` | `php artisan test` tidak tersedia | Pakai `vendor/bin/phpunit` |
 | `Unknown column 'is_premium'` | Migrasi T-024 masih pending | `php artisan migrate:status`, lalu `php artisan migrate` |
 | Halaman putih / 404 di hosting | `APP_KEY` kosong atau `.htaccess` tidak ter-upload | Periksa `.env` dan struktur `public/` di hosting |
-| Peta tidak tampil di HP | Aset CDN terblokir | Aset self-host ada di cabang `fix/T-056-peta-hp` dan sudah dipasang di hosting |
+| Peta tidak tampil di HP | Aset Leaflet gagal dimuat | Aset self-host ada di `public/vendor/leaflet/`; alamat teks tetap tampil sebagai cadangan |
 
 Daftar lengkap ada di [TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
 

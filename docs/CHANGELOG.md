@@ -24,6 +24,7 @@ Perubahan di-commit di cabang `docs/repository-audit` (`a3992a3`, `b6a617d`, `95
 - `docs/README.md` sebagai indeks seluruh dokumentasi.
 - `docs/INSTALLATION.md`, `docs/FEATURES.md`, `docs/CONFIGURATION.md`, `docs/DEVELOPMENT.md`, `docs/TROUBLESHOOTING.md`, `docs/SPECIFICATION.md`, `docs/GIT_WORKFLOW.md`, `docs/ROADMAP.md`, dan `docs/CHANGELOG.md`.
 - `CONTRIBUTING.md`, `SECURITY.md` di root, serta template issue di `.github/ISSUE_TEMPLATE/`.
+- Aset Leaflet 1.9.4 self-host di `public/vendor/leaflet/` dan perbaikan peta dari HP (T-056) masuk ke `main` lewat PR #24.
 
 ### Changed
 
@@ -35,7 +36,7 @@ Perubahan di-commit di cabang `docs/repository-audit` (`a3992a3`, `b6a617d`, `95
 
 - Kontradiksi perintah tes antara README dan CI/AGENTS.md.
 - Kontradiksi kata sandi demo: README dan panduan kini membedakan akun seeder lokal dengan kata sandi produksi yang sudah diganti.
-- Klaim aset Leaflet lokal di README dikoreksi menjadi CDN jsDelivr untuk cabang `main`.
+- Klaim aset Leaflet lokal di README sempat dikoreksi menjadi CDN jsDelivr untuk `main`; setelah T-056 di-merge lewat PR #24, `main` kembali memakai aset self-host dan dokumentasi diselaraskan.
 
 ### Removed
 
