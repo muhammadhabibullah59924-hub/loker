@@ -15,6 +15,7 @@ Rencana pengembangan lanjutan. Item di bawah dibedakan menjadi **selesai**, **se
 | Peta tampil dari HP dan showcase GitHub dengan 11 screenshot | T-056–T-057, `PROGRESS.md` |
 | Kata sandi akun demo produksi diganti pemilik | `PROGRESS.md`, 2026-11-26 |
 | Tag rilis `v1.0.0`, `v1.1.0`, `v1.1.1` pada commit nyata | Disetujui pemilik 2026-11-29; di-push ke `origin`, [CHANGELOG.md](CHANGELOG.md) |
+| Pembersihan branch task lama yang sudah ter-merge | 52 branch lokal dan 49 branch remote dihapus setelah izin pemilik; PR terbuka dan branch belum tergabung dipertahankan |
 
 ## Sedang berjalan
 
@@ -32,7 +33,6 @@ Rencana pengembangan lanjutan. Item di bawah dibedakan menjadi **selesai**, **se
 | Sedang | Tambahkan perintah E2E ke CI sebagai pekerjaan terpisah | [EVALS.md](EVALS.md) menjalankan Playwright hanya lokal; CI baru menjalankan lint, PHPUnit, dan build | Job CI E2E hijau dengan database uji yang tidak menyentuh data produksi |
 | Sedang | Evaluasi skalabilitas penghitungan jarak di sisi PHP | `DashboardController` menghitung jarak dan memotong halaman di PHP karena urutan berbasis jarak (T-053); data seeder 260 loker | Benchmark dengan dataset lebih besar; keputusan dicatat sebagai ADR bila pendekatan diubah |
 | Sedang | Lengkapi jawaban manusia di [REVIEW.md](REVIEW.md) | Dokumen berisi pertanyaan pemahaman yang memang ditujukan untuk manusia | Seluruh pertanyaan dijawab penulis; temuan ditindaklanjuti atau dicatat sebagai diterima |
-| Rendah | Bersihkan branch task lama yang sudah di-merge setelah review | [WORKFLOW.md](WORKFLOW.md) menetapkan branch dihapus setelah merge; banyak branch `feat/*`, `fix/*`, `docs/*`, `test/*` masih tersisa | Daftar branch yang akan dihapus disetujui pemilik terlebih dahulu; tidak ada penghapusan tanpa izin |
 | Rendah | Pemisahan peran pengelola menjadi level berbeda bila diperlukan | Saat ini hanya `user` dan `admin` (`SPEC.json`, ADR-011) | ADR baru bila peran ditambahkan; matriks di `SECURITY.md` diperbarui |
 
 ## Non-tujuan yang tetap berlaku

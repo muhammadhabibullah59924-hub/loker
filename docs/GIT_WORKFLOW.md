@@ -63,3 +63,4 @@ Atas persetujuan pemilik proyek pada 2026-11-29, tag beranotasi `v1.0.0`, `v1.1.
 - 107 commit pada `main` saat audit 2026-11-29, dengan dua identitas penulis (`habil` dan `muhammadhabibullah59924-hub`).
 - Task `T-001` sampai `T-057`, PR hingga #20 (PR #20 untuk perbaikan dokumentasi ini), dan cabang Dependabot untuk Composer serta GitHub Actions.
 - `actions/checkout` di CI di-pin ke SHA v7.0.1 sejak T-051 untuk menghilangkan peringatan runtime Node 20.
+- Pada 2026-11-29, setelah izin pemilik, 52 branch lokal dan 49 branch remote yang sudah ter-merge dibersihkan. Yang tersisa adalah `main`, `docs/repository-audit`, dua branch task yang belum ter-merge (`feat/T-002-migrasi`, `fix/T-056-peta-hp`), enam branch Dependabot, dan dua branch dengan PR terbuka (`docs/T-019-tampilan-github`, `test/T-012-e2e`).

@@ -39,7 +39,7 @@ Perubahan di-commit di cabang `docs/repository-audit` (`a3992a3`, `b6a617d`, `95
 
 ### Removed
 
-- Tidak ada berkas atau fitur aplikasi yang dihapus pada perubahan ini.
+- 52 branch lokal dan 49 branch remote yang sudah ter-merge ke `main` (dihapus setelah izin pemilik). Branch dengan PR terbuka dan branch yang belum ter-merge sengaja dipertahankan. Tidak ada berkas atau fitur aplikasi yang dihapus.
 
 ### Security
 
