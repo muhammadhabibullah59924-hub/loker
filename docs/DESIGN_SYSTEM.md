@@ -12,20 +12,37 @@
 
 | Token | Nilai | Penggunaan |
 |---|---|---|
-| `--color-primary` | `#0D9488` | tombol utama, tautan, aksen jarak |
-| `--color-primary-dark` | `#0F766E` | keadaan hover/fokus tombol utama |
+| `--color-primary` | `#0F766E` | tombol utama, tautan, aksen jarak — versi gelap dari warna merek agar teks putih lulus AA |
+| `--color-primary-dark` | `#115E59` | keadaan hover/fokus tombol utama |
+| `--color-primary-accent` | `#0D9488` | aksen dekoratif dan gradien (bukan teks) — warna merek dari `SPEC.json` |
 | `--color-secondary` | `#0EA5E9` | badge kota dan penanda divisi |
 | `--color-bg` | `#F8FAFC` | latar halaman |
 | `--color-surface` | `#FFFFFF` | kartu, form, modal |
 | `--color-text` | `#0F172A` | teks isi |
 | `--color-text-muted` | `#475569` | keterangan dan label sekunder |
-| `--color-border` | `#CBD5E1` | garis kartu, batas input |
+| `--color-border` | `#7C8CA3` | garis kartu, batas input — digelapkan agar lulus 3:1 |
 | `--color-success` | `#15803D` | pesan tersimpan |
 | `--color-warning` | `#B45309` | peringatan izin lokasi ditolak |
 | `--color-danger` | `#B91C1C` | pesan galat validasi |
-| `--color-focus` | `#0D9488` | cincin fokus keyboard 2 px |
+| `--color-focus` | `#0F766E` | cincin fokus keyboard 2 px |
 
-Warna primer berasal dari `spec.design.primary_color` (`#0D9488`) dan seluruh turunan dipakai di light mode; `dark_mode` berarti false sehingga tidak ada token gelap. Rasio kontras teks `--color-text` di atas `--color-surface` ditujukan minimal 4,5:1 dan batas kartu minimal 3:1 sesuai WCAG 2.2 AA — **rasio persisnya belum dihitung**, perlu diperiksa dengan penghitung kontras sebelum diserahkan.
+Warna merek dari `spec.design.primary_color` adalah `#0D9488`. Setelah pengukuran kontras 2026-11-29 ternyata warna itu hanya mencapai 3,74:1 terhadap putih (gagal 4,5:1 untuk teks biasa), maka **ADR-017** menetapkan turunan yang lebih gelap untuk teks dan tombol: `--color-primary` `#0F766E` dan `--color-primary-dark` `#115E59`. Warna merek asli tetap dipakai sebagai `--color-primary-accent` pada elemen dekoratif/gradien. `dark_mode` tetap false. Rasio dihitung memakai rumus WCAG 2.x `(L_terang + 0,05) / (L_gelap + 0,05)`:
+
+| Pasangan warna | Rasio | Ambang | Hasil |
+|---|---|---|---|
+| Teks isi `#0F172A` / permukaan `#FFFFFF` | 17,85:1 | 4,5:1 | Lulus |
+| Teks sekunder `#475569` / permukaan `#FFFFFF` | 7,58:1 | 4,5:1 | Lulus |
+| Teks isi `#0F172A` / latar `#F8FAFC` | 17,06:1 | 4,5:1 | Lulus |
+| Putih `#FFFFFF` / primer `#0F766E` | 5,47:1 | 4,5:1 | Lulus |
+| Primer `#0F766E` / putih `#FFFFFF` | 5,47:1 | 3:1 UI | Lulus |
+| Hover `#115E59` / putih | 7,58:1 | 4,5:1 | Lulus |
+| Border `#7C8CA3` / permukaan `#FFFFFF` | 3,42:1 | 3:1 elemen UI | Lulus |
+| Fokus `#0F766E` / permukaan | 5,47:1 | 3:1 | Lulus |
+| Success `#15803D` / permukaan | 5,02:1 | 4,5:1 | Lulus |
+| Warning `#B45309` / permukaan | 5,02:1 | 4,5:1 | Lulus |
+| Danger `#B91C1C` / permukaan | 6,47:1 | 4,5:1 | Lulus |
+
+Seluruh pasangan yang diuji kini memenuhi ambang masing-masing. Nilai ini berlaku untuk `public/css/app.css` pada cabang ini; bila token diubah lagi, hitung ulang rasio dan perbarui tabel ini.
 
 ## Typography
 

@@ -3,15 +3,17 @@
    berkas ini hanya menambahkan identitas visual sesuai docs/DESIGN_SYSTEM.md. */
 
 :root {
-    --color-primary: #0d9488;
-    --color-primary-dark: #0f766e;
+    /* Primer gelap untuk teks/tombol (AA 5,47:1); aksen terang tetap dipakai untuk dekorasi. */
+    --color-primary: #0f766e;
+    --color-primary-dark: #115e59;
+    --color-primary-accent: #0d9488;
     --color-secondary: #0ea5e9;
     --color-bg: #f8fafc;
     --color-surface: #ffffff;
     --color-text: #0f172a;
     --color-text-muted: #475569;
-    --color-border: #cbd5e1;
-    --color-focus: #0d9488;
+    --color-border: #7c8ca3;
+    --color-focus: #0f766e;
 }
 
 body {
@@ -75,7 +77,7 @@ a:hover {
 }
 
 .site-navbar::after {
-    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+    background: linear-gradient(90deg, var(--color-primary-accent), var(--color-secondary));
     bottom: 0;
     content: "";
     height: 3px;

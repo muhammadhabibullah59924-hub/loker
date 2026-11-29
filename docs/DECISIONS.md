@@ -128,6 +128,45 @@ Semua ADR di bawah memakai tanggal 2026-10-25 kecuali dibuat kemudian.
 - **Keputusan:** Menyalin aset Leaflet **1.9.4** (versi yang sudah ter-pin) dari jsDelivr ke `public/vendor/leaflet/` dan memuatnya lewat `asset()` di halaman detail maupun form admin. Halaman detail juga menampilkan pesan galat berbahasa Indonesia, tautan lompat ke peta, tautan permanen ke OpenStreetMap memakai `mlat`/`mlng`, penanganan `tileerror`, serta `invalidateSize()` saat ukuran layar berubah. Aturan `.gitignore` diubah dari `vendor/` menjadi `/vendor/` agar hanya vendor Composer akar yang diabaikan.
 - **Konsekuensi:** Peta tidak lagi bergantung pada ketersediaan jsDelivr, sehingga lebih tahan dibuka dari HP; ubin tetap memakai OpenStreetMap tanpa API key atau biaya. Biayanya adalah ~163 KB aset statis di repo dan keharusan meng-upload ulang berkas saat pembaruan berikutnya. Tidak ada dependensi Composer atau paket CDN baru, tidak ada skema data yang berubah, dan koordinat pengguna tetap tidak disimpan.
 - **Alternatif yang dipertimbangkan:** (1) Tetap memakai CDN — ditolak karena persis yang gagal di HP; (2) mengganti penyedia ubin berbayar — ditolak karena proyek gratis dan butuh API key; (3) gambar peta statis — ditolak karena menghilangkan interaksi dan tetap membutuhkan sumber gambar eksternal.
+- **Tindak lanjut:** ADR ini akhirnya di-merge ke `main` lewat PR #24 pada 2026-11-29, sehingga klaim "CDN di `main`" pada dokumen lain perlu dibaca sebagai kondisi sebelum merge ini.
+
+### ADR-014: Showcase website di halaman GitHub
+
+- **Status:** Accepted
+- **Tanggal:** 2026-11-26
+- **Konteks:** Dosen pembimbing meminta bagian About repo GitHub memuat tautan website, menampilkan website sebaik-baiknya, dan memberikan cara penggunaannya. Halaman repo saat itu masih menampilkan README versi awal karena *default branch* masih `feat/T-002-migrasi`, dan screenshot lama (T-019) memperlihatkan desain dasbor lama serta peta abu-abu.
+- **Keputusan:** Screenshot baru diambil dari branch `fix/T-056-peta-hp` (kode terbaik yang tersedia saat ini) untuk halaman depan, dasbor, detail loker, dan tampilan HP, lalu dipasang di `README.md` bersama tautan demo dan seksi **Cara Penggunaan**. Panduan lengkap ditaruh di `docs/PANDUAN_PENGGUNAAN.md`. Keluaran `tests/e2e/loker-screenshot.spec.ts` dialihkan ke `docs/screenshots/e2e/` supaya menjalankan E2E tidak menimpa gambar showcase. Kolom *Website* pada About dan *default branch* diubah manual oleh pemilik proyek lewat UI GitHub karena `gh` CLI tidak terpasang di mesin pengembangan.
+- **Konsekuensi:** Tidak ada dependensi atau layanan baru. Screenshot merepresentasikan kode T-056 yang belum tentu sudah ada di `main` pada saat PR ini dibuka, sehingga T-056 sebaiknya di-merge lebih dulu agar tampilan di repo dan di kode konsisten. Tautan demo bergantung pada ketersediaan hosting gratis.
+- **Alternatif yang dipertimbangkan:** (1) GIF demo interaktif — ditolak karena ukuran berkas dan kebutuhan alat rekam; (2) redesign UI lebih lanjut — ditolak karena di luar cakupan permintaan dan F1–F6 sudah lulus evals; (3) memakai screenshot lama — ditolak karena tidak menggambarkan tampilan terkini.
+- **Catatan penomoran:** ADR-013 dibuat di branch `fix/T-056-peta-hp`; ADR ini sengaja bernomor 014 agar tidak bentrok. Branch tersebut sudah di-merge ke `main` lewat PR #24.
+
+### ADR-015: Format showcase README meniru repo sejawat
+
+- **Status:** Accepted
+- **Tanggal:** 2026-11-26
+- **Konteks:** Pemilik proyek menunjukkan repo `oelofficial97-coder/saudara-order` sebagai contoh tampilan GitHub yang baik dan meminta LokerDekat disamakan, bahkan lebih jelas. Masukan dosen sebelumnya sudah menghasilkan 5 screenshot, tetapi README belum mengajarkan cara kerja tiap fitur dan belum punya alur/arsitektur visual.
+- **Keputusan:** README ditulis ulang dengan pola: badge + tautan cepat, Ringkasan Proyek, **Tampilan Aplikasi** dalam tabel dua kolom (gambar bisa diklik + nomor + deskripsi + label F1–F6), Cara Penggunaan ringkas, diagram Mermaid untuk **Alur Sistem** dan **Arsitektur Sistem**, tabel fitur, tech stack, pengujian, status, dan dokumentasi. Tambahan 6 screenshot diambil untuk menunjukkan cara kerja F1 (masuk), F4 (panel/form/pemilih titik/laporan), dan F6 (favorit), sehingga total 11 gambar. Screenshot laporan admin sengaja dibatasi pada tabel agregat agar nama/email pengguna tidak tampil di README publik.
+- **Konsekuensi:** Tidak ada perubahan stack atau dependensi; diagram Mermaid dan badge memakai fitur GitHub/shields.io bawaan. README lebih panjang tetapi tiap bagian memetakan bukti ke fitur. Setelah gerbang lulus, PR #17 di-merge dan *default branch* diganti ke `main` agar showcase menjadi tampilan permanen; About diisi deskripsi + tautan website.
+- **Alternatif yang dipertimbangkan:** (1) Menyalin mentah README teman — ditolak karena stack dan fiturnya berbeda; (2) hanya menambah screenshot tanpa struktur — ditolak karena tidak menjelaskan cara kerja; (3) GIF demo — ditolak karena ukuran dan alat rekam.
+
+### ADR-016: Penyelarasan perintah tes dan penandaan versi dokumentasi
+
+- **Status:** Accepted
+- **Tanggal:** 2026-11-29
+- **Konteks:** Audit menemukan bahwa `php artisan test` tidak terdaftar pada Laravel 13.38.0 yang terpasang (`Command "test" is not defined`), tetapi perintah itu dipakai di `ci.yml`, `composer.json`, `SPEC.json`, `AGENTS.md`, dan beberapa dokumen. README sudah memakai `vendor/bin/phpunit`. Selain itu, repository belum memiliki tag Git, sehingga nomor versi di CHANGELOG tidak bisa diklaim sebagai tag nyata.
+- **Keputusan:** (1) Seluruh gerbang tes diselaraskan ke `vendor/bin/phpunit` pada konfigurasi dan dokumentasi, tanpa melemahkan kriteria lulus. (2) `v1.0.0`, `v1.1.0`, dan `v1.1.1` dipakai sebagai penanda dokumentasi yang dipetakan ke rentang commit nyata, dengan catatan eksplisit bahwa belum ada tag; pembuatan tag menunggu persetujuan terpisah. (3) Prefix branch `feat/*` yang sudah dipakai didokumentasikan sebagai standar aktual, dengan `feature/*` sebagai alternatif untuk task baru. (4) Badge jumlah tes statis dihapus; hasil pengujian dicantumkan hanya setelah dijalankan ulang.
+- **Konsekuensi:** CI sekarang menjalankan perintah yang benar-benar tersedia. Tidak ada riwayat commit, branch, atau tag yang diubah. Kata sandi demo dibedakan antara seeder lokal dan produksi. Klaim aset Leaflet lokal dikoreksi menjadi CDN untuk cabang `main`.
+- **Alternatif yang dipertimbangkan:** (1) Mempertahankan `php artisan test` — ditolak karena perintahnya tidak ada; (2) membuat tag tanpa persetujuan — ditolak karena menambah ref Git di luar lingkup; (3) mengganti nama seluruh branch ke `feature/*` — ditolak karena merusak riwayat dan tidak diperlukan.
+- **Tindak lanjut 2026-11-29:** Pemilik proyek menyetujui pembuatan tag. Tag beranotasi `v1.0.0` (`0a3de96`), `v1.1.0` (`ed57150`), dan `v1.1.1` (`7543b56`) dibuat dan di-push ke `origin`. Pernyataan "belum ada tag" pada Konteks dan Keputusan di atas mencatat keadaan saat keputusan diambil, bukan keadaan akhir repository. Pemilik kemudian memberikan izin pembersihan: 52 branch lokal dan 49 branch remote yang sudah ter-merge dihapus; branch dengan PR terbuka atau commit belum tergabung dipertahankan.
+
+### ADR-017: Turunan warna primer yang memenuhi kontras AA
+
+- **Status:** Accepted
+- **Tanggal:** 2026-11-29
+- **Konteks:** Pengukuran rasio kontras pada [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) menunjukkan warna merek `#0D9488` hanya 3,74:1 terhadap putih — gagal ambang 4,5:1 WCAG AA untuk teks biasa — sedangkan border `#CBD5E1` hanya 1,48:1, gagal ambang 3:1 untuk elemen UI. Keduanya dipakai pada tombol, tautan, dan kartu loker.
+- **Keputusan:** Warna merek di `SPEC.json` tidak diubah. `public/css/app.css` memperkenalkan `--color-primary` `#0F766E` (5,47:1 terhadap putih) untuk teks dan permukaan tombol, `--color-primary-dark` `#115E59` (7,58:1) untuk hover/fokus, serta `--color-primary-accent` `#0D9488` untuk gradien dan aksen dekoratif non-teks. `--color-border` diganti `#7C8CA3` (3,42:1) dan `--color-focus` `#0F766E`.
+- **Konsekuensi:** Nuansa merek tetap dikenali melalui aksen terang, sementara teks dan kontrol interaktif memenuhi AA. Tidak ada perubahan struktur atau perilaku aplikasi; perubahan terbatas pada token CSS dan dokumentasi desain. Seluruh pasangan warna yang diuji dihitung ulang dan lulus.
+- **Alternatif yang dipertimbangkan:** (1) Mengubah `SPEC.json` menjadi `#0F766E` — ditolak karena mengganti nilai spesifikasi yang sudah disetujui; (2) membiarkan warna apa adanya dan berdalih teks besar — ditolak karena tombol dan tautan memakai teks biasa; (3) menambah garis tepi gelap pada tombol — ditolak karena tidak memperbaiki kontras teks.
 
 ## Delegated Choices
 
