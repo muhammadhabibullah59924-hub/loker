@@ -149,6 +149,15 @@ Semua ADR di bawah memakai tanggal 2026-10-25 kecuali dibuat kemudian.
 - **Alternatif yang dipertimbangkan:** (1) Mempertahankan `php artisan test` — ditolak karena perintahnya tidak ada; (2) membuat tag tanpa persetujuan — ditolak karena menambah ref Git di luar lingkup; (3) mengganti nama seluruh branch ke `feature/*` — ditolak karena merusak riwayat dan tidak diperlukan.
 - **Tindak lanjut 2026-11-29:** Pemilik proyek menyetujui pembuatan tag. Tag beranotasi `v1.0.0` (`0a3de96`), `v1.1.0` (`ed57150`), dan `v1.1.1` (`7543b56`) dibuat dan di-push ke `origin`. Pernyataan "belum ada tag" pada Konteks dan Keputusan di atas mencatat keadaan saat keputusan diambil, bukan keadaan akhir repository. Pemilik kemudian memberikan izin pembersihan: 52 branch lokal dan 49 branch remote yang sudah ter-merge dihapus; branch dengan PR terbuka atau commit belum tergabung dipertahankan.
 
+### ADR-017: Turunan warna primer yang memenuhi kontras AA
+
+- **Status:** Accepted
+- **Tanggal:** 2026-11-29
+- **Konteks:** Pengukuran rasio kontras pada [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) menunjukkan warna merek `#0D9488` hanya 3,74:1 terhadap putih — gagal ambang 4,5:1 WCAG AA untuk teks biasa — sedangkan border `#CBD5E1` hanya 1,48:1, gagal ambang 3:1 untuk elemen UI. Keduanya dipakai pada tombol, tautan, dan kartu loker.
+- **Keputusan:** Warna merek di `SPEC.json` tidak diubah. `public/css/app.css` memperkenalkan `--color-primary` `#0F766E` (5,47:1 terhadap putih) untuk teks dan permukaan tombol, `--color-primary-dark` `#115E59` (7,58:1) untuk hover/fokus, serta `--color-primary-accent` `#0D9488` untuk gradien dan aksen dekoratif non-teks. `--color-border` diganti `#7C8CA3` (3,42:1) dan `--color-focus` `#0F766E`.
+- **Konsekuensi:** Nuansa merek tetap dikenali melalui aksen terang, sementara teks dan kontrol interaktif memenuhi AA. Tidak ada perubahan struktur atau perilaku aplikasi; perubahan terbatas pada token CSS dan dokumentasi desain. Seluruh pasangan warna yang diuji dihitung ulang dan lulus.
+- **Alternatif yang dipertimbangkan:** (1) Mengubah `SPEC.json` menjadi `#0F766E` — ditolak karena mengganti nilai spesifikasi yang sudah disetujui; (2) membiarkan warna apa adanya dan berdalih teks besar — ditolak karena tombol dan tautan memakai teks biasa; (3) menambah garis tepi gelap pada tombol — ditolak karena tidak memperbaiki kontras teks.
+
 ## Delegated Choices
 
 Semua pilihan dibuat langsung oleh mahasiswa.

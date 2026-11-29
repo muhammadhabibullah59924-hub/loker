@@ -16,7 +16,7 @@ Rencana pengembangan lanjutan. Item di bawah dibedakan menjadi **selesai**, **se
 | Kata sandi akun demo produksi diganti pemilik | `PROGRESS.md`, 2026-11-26 |
 | Tag rilis `v1.0.0`, `v1.1.0`, `v1.1.1` pada commit nyata | Disetujui pemilik 2026-11-29; di-push ke `origin`, [CHANGELOG.md](CHANGELOG.md) |
 | Pembersihan branch task lama yang sudah ter-merge | 52 branch lokal dan 49 branch remote dihapus setelah izin pemilik; PR terbuka dan branch belum tergabung dipertahankan |
-| Pengukuran rasio kontras token warna | 2026-11-29: dihitung dengan rumus WCAG 2.x, hasil dan dua temuan gagal ambang tercatat di [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) |
+| Pengukuran dan perbaikan rasio kontras token warna | 2026-11-29: diukur dengan rumus WCAG 2.x, dua temuan gagal diperbaiki lewat ADR-017; semua pasangan yang diuji kini lulus ([DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)) |
 
 ## Sedang berjalan
 
@@ -30,7 +30,6 @@ Rencana pengembangan lanjutan. Item di bawah dibedakan menjadi **selesai**, **se
 | Prioritas | Usulan | Alasan dari kondisi saat ini | Kriteria selesai yang diusulkan |
 |---|---|---|---|
 | Tinggi | Uji berkala tautan live `https://lokerdekat.rf.gd/loker/` dan sertifikat SSL dari HP serta jaringan berbeda | Pengecekan 2026-11-29 dari lingkungan pengembangan kembali gagal (HTTP 000, `schannel: server closed abruptly`) | Tautan mengembalikan HTTP 200 dari minimal dua jaringan; hasil dicatat di `PROGRESS.md` |
-| Tinggi | Perbaiki token yang gagal ambang kontras setelah keputusan desain | Teks putih di atas primer `#0D9488` = 3,74:1 (butuh 4,5:1 untuk teks biasa); border `#CBD5E1` = 1,48:1 (butuh 3:1 untuk elemen UI) | Keputusan ADR baru bila warna primer diubah; verifikasi ulang rasio setelah perbaikan |
 | Sedang | Tambahkan perintah E2E ke CI sebagai pekerjaan terpisah | [EVALS.md](EVALS.md) menjalankan Playwright hanya lokal; CI baru menjalankan lint, PHPUnit, dan build | Job CI E2E hijau dengan database uji yang tidak menyentuh data produksi |
 | Sedang | Evaluasi skalabilitas penghitungan jarak di sisi PHP | `DashboardController` menghitung jarak dan memotong halaman di PHP karena urutan berbasis jarak (T-053); data seeder 260 loker | Benchmark dengan dataset lebih besar; keputusan dicatat sebagai ADR bila pendekatan diubah |
 | Sedang | Lengkapi jawaban manusia di [REVIEW.md](REVIEW.md) | Dokumen berisi pertanyaan pemahaman yang memang ditujukan untuk manusia | Seluruh pertanyaan dijawab penulis; temuan ditindaklanjuti atau dicatat sebagai diterima |
