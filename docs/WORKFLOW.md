@@ -9,7 +9,7 @@ Setiap task mengikuti siklus yang sama:
 1. **Plan** — baca deskripsi task di `docs/TASKS.md` beserta fitur terkait (`F1`…`F6`) di `docs/PRD.md`, lalu tentukan perubahan yang paling kecil untuk memenuhi acceptance criteria.
 2. **Branch** — buat cabang bernama sesuai ID task, misalnya `feat/T-006-urut-terdekat` atau `fix/T-009-pesan-login`; satu cabang hanya menampung satu task.
 3. **Implement** — tulis kode mengikuti `docs/CODE_STYLE.md` dan keputusan di `docs/DECISIONS.md`.
-4. **Test** — jalankan gerbang di `docs/EVALS.md`: `vendor/bin/pint --test`, `php artisan test`, lalu `composer install --no-dev --optimize-autoloader`.
+4. **Test** — jalankan gerbang di `docs/EVALS.md`: `vendor/bin/pint --test`, `vendor/bin/phpunit`, lalu `composer install --no-dev --optimize-autoloader`.
 5. **Review** — periksa `git diff` sendiri sebelum commit: tidak ada rahasia, tidak ada perubahan di luar cabang tugas.
 6. **Commit** — satu commit satu perubahan logis dengan pesan Conventional Commits dan rujukan task.
 7. **Pull Request** — buka PR memakai `.github/pull_request_template.md`, isi ringkasan, ID task, ID fitur, cara menguji, dan hasil gerbang.

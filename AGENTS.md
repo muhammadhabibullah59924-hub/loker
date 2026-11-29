@@ -46,13 +46,13 @@ Perintah ini berasal dari `SPEC.json` (`stack.commands`) dan identik dengan `doc
 ```bash
 composer install
 vendor/bin/pint --test
-php artisan test
+vendor/bin/phpunit
 composer install --no-dev --optimize-autoloader
 ```
 
 - `composer install` — memasang dependensi PHP.
 - `vendor/bin/pint --test` — memeriksa gaya kode tanpa menulis ulang berkas.
-- `php artisan test` — menjalankan seluruh tes PHPUnit.
+- `vendor/bin/phpunit` — menjalankan seluruh tes PHPUnit.
 - `composer install --no-dev --optimize-autoloader` — menyiapkan dependensi produksi.
 - Dev: `php artisan serve` (tersedia setelah T-001).
 - Typecheck: tidak dipakai.
@@ -78,7 +78,7 @@ Kerjakan **satu task** per sesi dari `docs/TASKS.md`; mulai dari branch baru (`f
 ### Always
 
 - Baca `docs/PROGRESS.md`, `docs/TASKS.md`, dan `docs/GUARDRAILS.md` sebelum memulai.
-- Jalankan `vendor/bin/pint --test` dan `php artisan test` sebelum menganggap pekerjaan selesai.
+- Jalankan `vendor/bin/pint --test` dan `vendor/bin/phpunit` sebelum menganggap pekerjaan selesai.
 - Commit kecil dengan pesan Conventional Commits dan rujukan ID task.
 - Ikuti ID fitur `F1`–`F6` dan kendali `R1`–`R3` persis seperti tertulis di `docs/PRD.md`.
 - Perbarui `docs/PROGRESS.md` setiap akhir sesi.
@@ -104,7 +104,7 @@ Kerjakan **satu task** per sesi dari `docs/TASKS.md`; mulai dari branch baru (`f
 ## Definition of Done
 
 1. Acceptance criteria fitur di `docs/PRD.md` terpenuhi dan dapat didemonstrasikan.
-2. Tes baru ditulis dan seluruhnya lulus dengan `php artisan test`.
+2. Tes baru ditulis dan seluruhnya lulus dengan `vendor/bin/phpunit`.
 3. Lint bersih (`vendor/bin/pint --test`) dan build berhasil.
 4. Tidak ada rahasia di diff dan `.env` tidak ikut ter-commit.
 5. `docs/PROGRESS.md` diperbarui, PR dibuka, dan review manusia dilakukan.

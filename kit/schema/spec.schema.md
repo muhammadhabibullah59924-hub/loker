@@ -67,7 +67,7 @@ Contoh `commands` per ekosistem (sesuaikan dengan proyek):
 |---|---|---|---|---|
 | node (npm) | `npm ci` atau `npm install` | `npm run lint` | `npm test` | `npm run build` |
 | python | `pip install -r requirements.txt` | `ruff check .` | `pytest` | `python -m compileall -q .` |
-| php (Laravel) | `composer install && npm ci` | `./vendor/bin/pint --test` | `php artisan test` | `npm run build` (ci_setup: `cp .env.example .env && php artisan key:generate`) |
+| php (Laravel) | `composer install && npm ci` | `./vendor/bin/pint --test` | `./vendor/bin/phpunit` (Laravel 13 tidak menyediakan `php artisan test`) | `npm run build` (ci_setup: `cp .env.example .env && php artisan key:generate`) |
 | dart-flutter | `flutter pub get` | `flutter analyze` | `flutter test` | `flutter build apk --debug` |
 | go | `go mod download` | `go vet ./...` | `go test ./...` | `go build ./...` |
 | jvm (Android Kotlin) | `./gradlew dependencies` | `./gradlew lint` | `./gradlew test` | `./gradlew assembleDebug` |
