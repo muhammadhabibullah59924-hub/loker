@@ -4,7 +4,7 @@ Seluruh perubahan penting dicatat di sini dengan format **Added / Changed / Fixe
 
 ## Tentang penomoran versi
 
-Repository ini **belum memiliki tag Git** (`git tag -l` mengembalikan hasil kosong). Nomor versi di bawah adalah **penanda dokumentasi** yang dipetakan ke rentang commit dan task yang benar-benar ada di riwayat `main`, bukan tag yang sudah diterbitkan. Bila pemilik proyek menyetujui pembuatan tag, tag dapat dibuat pada commit yang disebutkan di tiap versi tanpa mengubah riwayat lama.
+Nomor versi di bawah dipetakan ke rentang commit dan task yang benar-benar ada di riwayat `main`. Setelah audit awal mencatat bahwa repository belum memiliki tag, pemilik proyek menyetujui pembuatan tag pada 2026-11-29. Tag beranotasi `v1.0.0`, `v1.1.0`, dan `v1.1.1` kini dibuat pada commit yang tercantum di tabel berikut dan sudah di-push ke `origin`, tanpa menulis ulang riwayat lama.
 
 | Versi | Tanggal | Rentang commit | Milestone |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Repository ini **belum memiliki tag Git** (`git tag -l` mengembalikan hasil koso
 
 ## Unreleased (2026-11-29)
 
-Perubahan sudah di-commit di cabang `docs/repository-audit` (`a3992a3` untuk gerbang tes, `b6a617d` untuk dokumentasi) dan di-push ke `origin`; PR belum dibuka dan masih menunggu review manusia.
+Perubahan di-commit di cabang `docs/repository-audit` (`a3992a3`, `b6a617d`, `956e9cc`), di-push ke `origin`, dan dibuka sebagai PR **#20**. Tag beranotasi untuk tiga versi di bawah juga sudah di-push. Merge masih menunggu CI hijau dan review manusia.
 
 ### Added
 

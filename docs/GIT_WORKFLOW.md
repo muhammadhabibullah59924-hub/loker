@@ -56,10 +56,10 @@ composer install --no-dev --optimize-autoloader
 
 ## Penandaan rilis
 
-Saat ini **belum ada tag Git**. [CHANGELOG.md](CHANGELOG.md) memakai `v1.0.0`, `v1.1.0`, dan `v1.1.1` sebagai penanda dokumentasi yang dipetakan ke commit nyata. Bila pemilik proyek menyetujui pembuatan tag, tag dibuat pada commit yang tercantum di CHANGELOG tanpa menulis ulang riwayat. Dependabot dan CI sudah dikonfigurasi di `.github/`.
+Atas persetujuan pemilik proyek pada 2026-11-29, tag beranotasi `v1.0.0`, `v1.1.0`, dan `v1.1.1` sudah dibuat pada commit yang tercantum di [CHANGELOG.md](CHANGELOG.md) dan di-push ke `origin`. Tidak ada riwayat commit yang ditulis ulang. Dependabot dan CI sudah dikonfigurasi di `.github/`.
 
 ## Riwayat yang sudah ada
 
 - 107 commit pada `main` saat audit 2026-11-29, dengan dua identitas penulis (`habil` dan `muhammadhabibullah59924-hub`).
-- Task `T-001` sampai `T-057`, PR hingga #19, dan cabang Dependabot untuk Composer serta GitHub Actions.
+- Task `T-001` sampai `T-057`, PR hingga #20 (PR #20 untuk perbaikan dokumentasi ini), dan cabang Dependabot untuk Composer serta GitHub Actions.
 - `actions/checkout` di CI di-pin ke SHA v7.0.1 sejak T-051 untuk menghilangkan peringatan runtime Node 20.

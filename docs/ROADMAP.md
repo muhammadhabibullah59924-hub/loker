@@ -14,12 +14,13 @@ Rencana pengembangan lanjutan. Item di bawah dibedakan menjadi **selesai**, **se
 | Deploy produksi-lokal XAMPP dan hosting publik InfinityFree | T-054–T-055, [DEPLOY.md](../DEPLOY.md) |
 | Peta tampil dari HP dan showcase GitHub dengan 11 screenshot | T-056–T-057, `PROGRESS.md` |
 | Kata sandi akun demo produksi diganti pemilik | `PROGRESS.md`, 2026-11-26 |
+| Tag rilis `v1.0.0`, `v1.1.0`, `v1.1.1` pada commit nyata | Disetujui pemilik 2026-11-29; di-push ke `origin`, [CHANGELOG.md](CHANGELOG.md) |
 
 ## Sedang berjalan
 
 | Item | Keadaan |
 |---|---|
-| Kerapian dokumentasi dan indeks repo | Working tree 2026-11-29: dokumen baru di `docs/`, README diperbarui, perintah tes diselaraskan; menunggu ditinjau dan di-commit |
+| Kerapian dokumentasi dan indeks repo | Cabang `docs/repository-audit` dengan tiga commit, sudah di-push; PR #20 dibuka dan menunggu review/merge ke `main` |
 | Verifikasi gerbang setelah perubahan dokumentasi | `vendor/bin/pint --test` dan `vendor/bin/phpunit` sudah dijalankan ulang; hasil dicatat di [README utama](../README.md) |
 
 ## Usulan berikutnya
@@ -29,7 +30,6 @@ Rencana pengembangan lanjutan. Item di bawah dibedakan menjadi **selesai**, **se
 | Tinggi | Uji berkala tautan live `https://lokerdekat.rf.gd/loker/` dan sertifikat SSL dari HP serta jaringan berbeda | `PROGRESS.md` T-057 mencatat tautan tidak merespons dari lingkungan pengembangan meski dipasang sesuai keputusan pemilik | Tautan mengembalikan HTTP 200 dari minimal dua jaringan; hasil dicatat di `PROGRESS.md` |
 | Tinggi | Hitung rasio kontras token warna dan perbaiki bila di bawah ambang | [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) menyatakan rasio persis "belum dihitung" | Laporan rasio kontras untuk pasangan teks/latar utama; penyesuaian token bila < 4,5:1 untuk teks |
 | Sedang | Tambahkan perintah E2E ke CI sebagai pekerjaan terpisah | [EVALS.md](EVALS.md) menjalankan Playwright hanya lokal; CI baru menjalankan lint, PHPUnit, dan build | Job CI E2E hijau dengan database uji yang tidak menyentuh data produksi |
-| Sedang | Terbitkan tag `v1.0.0`, `v1.1.0`, `v1.1.1` sesuai [CHANGELOG.md](CHANGELOG.md) setelah persetujuan pemilik | Repository belum memiliki tag sama sekali | Tag dibuat pada commit yang tercantum di CHANGELOG; tidak ada riwayat yang ditulis ulang |
 | Sedang | Evaluasi skalabilitas penghitungan jarak di sisi PHP | `DashboardController` menghitung jarak dan memotong halaman di PHP karena urutan berbasis jarak (T-053); data seeder 260 loker | Benchmark dengan dataset lebih besar; keputusan dicatat sebagai ADR bila pendekatan diubah |
 | Sedang | Lengkapi jawaban manusia di [REVIEW.md](REVIEW.md) | Dokumen berisi pertanyaan pemahaman yang memang ditujukan untuk manusia | Seluruh pertanyaan dijawab penulis; temuan ditindaklanjuti atau dicatat sebagai diterima |
 | Rendah | Bersihkan branch task lama yang sudah di-merge setelah review | [WORKFLOW.md](WORKFLOW.md) menetapkan branch dihapus setelah merge; banyak branch `feat/*`, `fix/*`, `docs/*`, `test/*` masih tersisa | Daftar branch yang akan dihapus disetujui pemilik terlebih dahulu; tidak ada penghapusan tanpa izin |
