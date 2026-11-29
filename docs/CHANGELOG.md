@@ -17,7 +17,7 @@ Repository ini **belum memiliki tag Git** (`git tag -l` mengembalikan hasil koso
 
 ## Unreleased (2026-11-29)
 
-Perubahan pada working tree ini belum di-commit; catatan ini diperbarui agar status repository dapat ditinjau sebelum PR.
+Perubahan sudah di-commit di cabang `docs/repository-audit` (`a3992a3` untuk gerbang tes, `b6a617d` untuk dokumentasi) dan di-push ke `origin`; PR belum dibuka dan masih menunggu review manusia.
 
 ### Added
 
