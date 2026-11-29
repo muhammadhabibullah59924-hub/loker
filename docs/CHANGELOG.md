@@ -17,7 +17,7 @@ Nomor versi di bawah dipetakan ke rentang commit dan task yang benar-benar ada d
 
 ## Unreleased (2026-11-29)
 
-Perubahan di-commit di cabang `docs/repository-audit` (`a3992a3`, `b6a617d`, `956e9cc`), di-push ke `origin`, dan dibuka sebagai PR **#20**. Tag beranotasi untuk tiga versi di bawah juga sudah di-push. Merge masih menunggu CI hijau dan review manusia.
+Perubahan di-commit di cabang `docs/repository-audit` (`a3992a3`, `b6a617d`, `956e9cc`), di-push ke `origin`, dan dibuka sebagai PR **#20**. Tag beranotasi untuk tiga versi di bawah juga sudah di-push. Setelah CI hijau dan persetujuan pemilik, PR #20 di-merge ke `main` sebagai merge commit `9638371`.
 
 ### Added
 
